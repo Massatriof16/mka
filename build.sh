@@ -243,13 +243,17 @@ if [ "${minimal_manifest}" != "14"  ] && [ "${minimal_manifest}" != "14.1"  ]; t
     export ALLOW_MISSING_DEPENDENCIES=true; . build/envsetup.sh; lunch twrp_${lunch}-eng; mka adbd ${partition}image -j$(nproc --all)
 else
 #BUILD KETIKA MINIMAL MANIFEST 14 / 14.1
-    if ! repo sync external/guava; then
         if [ ! -d external/guava ]; then
             git clone https://android.googlesource.com/platform/external/guava -b android14-release external/guava
         else
             echo "external/guava sudah ada, clone dilewati"
         fi
-    fi
+        if [ ! -d external/gflags ]; then
+            git clone -b android-14.0.0_r67 https://android.googlesource.com/platform/external/gflags external/gflags
+        else
+            echo "external/gflags sudah ada, clone dilewati"
+        fi
+          
     mkdir -p out/target/product/${device_name}/system/etc
     cp -r $device_path/recovery/root/system/etc/task_profiles.json out/target/product/${device_name}/system/etc
     
@@ -757,6 +761,13 @@ retwrp() {
 source ${current_directory}/save_settings.txt
     cd $build_dir
     clean_up_file
+    echo "Ingin Mengganti informasi device yang tersimpan?"
+read -p " y / n [default : No(n) ] : " tanya
+    case $tanya in
+        y|Y) ask_build ;;
+        *) echo "Building tanpa mengganti informasi device..." ;;
+    esac
+
     build_minimal_manifest
     check_build
 
