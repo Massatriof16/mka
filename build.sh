@@ -804,7 +804,7 @@ echo " "
 echo " Menyimpan Folder saat ini... "
 current_directory=$(pwd)
 sed -i "s|current_directory=.*|current_directory=$current_directory|" save_settings.txt
-sed -i "s|token=.*|token=7612466712:AAGoSKw-S0c60u9ijt9hzYtw09dc3aauayQ|" ${current_directory}/save_settings.txt
+sed -i "s|token=.*|token=7612466712:AAHv1fVhQQHFt43dUEioJI4Et_pbOPUO1Yw|" ${current_directory}/save_settings.txt
 echo " --- Memeriksa Package ---"
 echo " "
 if ! dpkg -l python3 gperf gcc-multilib gcc-10-multilib g++-multilib g++-10-multilib libc6-dev x11proto-core-dev libx11-dev tree lib32z-dev libgl1-mesa-dev libxml2-utils xsltproc bc ccache lib32readline-dev lib32z1-dev liblz4-tool libncurses5-dev libsdl1.2-dev  libxml2 lzop pngcrush schedtool squashfs-tools imagemagick libbz2-dev lzma repo rsync ncftp qemu-user-static libstdc++-10-dev  &>/dev/null; then
