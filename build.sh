@@ -671,6 +671,7 @@ source ${current_directory}/save_settings.txt
                       file_id=$(echo "$response" | jq -r '.id')
                       link="https://pixeldrain.com/u/$file_id"
                       echo " Link File Kamu : ${link} "
+                      curl -X POST "https://api.telegram.org/bot${token}/sendMessage" -d "chat_id=${chat_id}&text= ${link}"
                else
                        echo " "
                        chmod a+x ${current_directory}/${build_status}_${device_name}_${partition}.img.xz
@@ -678,6 +679,7 @@ source ${current_directory}/save_settings.txt
                       file_id=$(echo "$response" | jq -r '.id')
                       link="https://pixeldrain.com/u/$file_id"
                       echo " Link File Kamu : ${link} "
+                      curl -X POST "https://api.telegram.org/bot${token}/sendMessage" -d "chat_id=${chat_id}&text= ${link}"
                        
                fi
          else
