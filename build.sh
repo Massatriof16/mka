@@ -76,7 +76,7 @@ read -p "Pilih minimal manifest branch ( 1 - 4 ) : " pilihan
 
 echo " Masukkan Link source custom recovery tree Anda ! "
 read -p " Link : " device_tree
-if [ -z device_tree ]; then 
+if [ -z $device_tree ]; then 
 echo "Tidak Boleh Kosong!"
 main_menu
 fi
@@ -84,7 +84,7 @@ fi
 echo ""
 echo " Masukkan Branch source custom recovery Tree anda ! "
 read -p " Branch DT : " branch_dt
-if [ -z branch_dt ]; then 
+if [ -z $branch_dt ]; then 
 echo "Tidak Boleh Kosong!"
 main_menu
 fi
@@ -92,7 +92,7 @@ fi
 echo ""
 echo " Masukkan Device Path BoardConfig !"
 read -p "Device Path : " device_path
-if [ -z device_path ]; then 
+if [ -z $device_path ]; then 
 echo "Tidak Boleh Kosong!"
 main_menu
 fi
@@ -100,7 +100,7 @@ fi
 echo ""
 echo " Masukkan Device Name Android.mk !"
 read -p "Device Name : " device_name
-if [ -z device_name ]; then 
+if [ -z $device_name ]; then 
 echo "Tidak Boleh Kosong!"
 main_menu
 fi
@@ -109,7 +109,7 @@ echo ""
 echo " Masukkan Device lunch! "
 echo " contoh X657B untuk twrp_X657B.mk"
 read -p " Lunch Name : " lunch
-if [ -z lunch ]; then 
+if [ -z $lunch ]; then 
 echo "Tidak Boleh Kosong!"
 main_menu
 fi
@@ -157,6 +157,39 @@ sed -i "s|partition=.*|partition=$partition|" ${current_directory}/save_settings
 sed -i "s|lunch=.*|lunch=$lunch|" ${current_directory}/save_settings.txt
 echo " "
 echo " Tersimpan! "
+
+}
+
+
+check_minimal_manifest(){
+echo "Detecting folder sync manifest "
+if [ "${build_status}" != Orangefox ]; then
+    
+    if [ ! -d $build_dir ]; then 
+        echo "folder minimal manifest ${build_status} belum ada!.melakukan sync ulang"
+        sync_minimal_manifest
+        
+    else
+         echo "Minimal manifest sudah di sync! lanjut build!"
+         
+    fi
+        
+
+
+else
+
+    if [ ! -d ${build_dir}/sync ]; then 
+        echo "folder minimal manifest ${build_status} belum ada, melakukan sync ulang!"
+        sync_minimal_manifest
+        
+    else
+         echo "Minimal manifest sudah di sync! lanjut build!"
+         
+    fi
+
+fi
+
+
 
 }
 
