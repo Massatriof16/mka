@@ -693,10 +693,13 @@ source ${current_directory}/save_settings.txt
                 file_id=$(echo "$response" | jq -r '.id')
                 link_zip="https://pixeldrain.com/u/$file_id"
                 
+                
                 curl -T "${current_directory}/OrangeFox-Unofficial_${device_name}.img.xz" -u:${apikey} https://pixeldrain.com/api/file/
                 
                 echo " Link File Img Kamu : ${link_img} "
                 echo " Link File Flashable zip kamu : ${link_zip}"
+                curl -X POST "https://api.telegram.org/bot${token}/sendMessage" -d "chat_id=${chat_id}&text= img file : ${link_img}"
+                curl -X POST "https://api.telegram.org/bot${token}/sendMessage" -d "chat_id=${chat_id}&text= flashable zip : ${link_zip}"
          fi
          
      fi
