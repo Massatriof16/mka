@@ -689,7 +689,7 @@ source ${current_directory}/save_settings.txt
                 file_id=$(echo "$response" | jq -r '.id')
                 link_img="https://pixeldrain.com/u/$file_id"
                 
-                response=$(curl -T "${current_directory}/ OrangeFox_Installer_${device_name}.zip" -u:${apikey} https://pixeldrain.com/api/file/)
+                response=$(curl -T "${current_directory}/OrangeFox_Installer_${device_name}.zip" -u:${apikey} https://pixeldrain.com/api/file/
                 file_id=$(echo "$response" | jq -r '.id')
                 link_zip="https://pixeldrain.com/u/$file_id"
                 
